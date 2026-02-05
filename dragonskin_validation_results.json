@@ -1,0 +1,71 @@
+{
+    "pipeline_version": "1.1.0",
+    "configuration": {
+        "bnnt_ratio": 0.2,
+        "methane_flow_kg_m2_s": 0.15,
+        "quality_grade": "Aerospace"
+    },
+    "stage_1_thermal": {
+        "peak_heat_flux_mw_m2": 0.5106176593366353,
+        "peak_surface_temp_k": 1732.4127328192,
+        "thermal_safety": "PASS"
+    },
+    "stage_2_stochastic": {
+        "analysis_type": "Stochastic Manufacturing Variation",
+        "quality_grade": "Aerospace",
+        "n_samples": 1000,
+        "bnnt_ratio": {
+            "mean": 0.19969489076081307,
+            "std": 0.004036130187408187,
+            "min": 0.1863319488066182,
+            "max": 0.21151379898561884
+        },
+        "thermal_conductivity_w_mk": {
+            "mean": 0.014998474453804067,
+            "std": 2.018065093704092e-05,
+            "95_percentile": 0.015031192553963652
+        },
+        "shear_strength_mpa": {
+            "mean": 1.1891643169108987,
+            "std": 0.01421560500707761,
+            "5_percentile": 1.1663016760084193
+        },
+        "porosity": {
+            "mean": 0.7001022267420044,
+            "std": 0.01894071992558194
+        },
+        "quality_metrics": {
+            "bnnt_uniformity_score": 0.9798193490629591,
+            "strength_reliability_95": true
+        }
+    },
+    "stage_3_fea": {
+        "analysis_type": "Thermal-Structural Coupling (Simplified)",
+        "thermal_stress_mpa": 0.0147,
+        "von_mises_stress_mpa": 0.012730573435631248,
+        "yield_strength_mpa": 1.1663016760084193,
+        "safety_factor": 91.61422946935681,
+        "estimated_cycles_to_failure": 0,
+        "structural_integrity": "PASS",
+        "notes": "Full Abaqus FEA required for production validation"
+    },
+    "stage_4_cfd": {
+        "analysis_type": "CFD Boundary Layer (Simplified)",
+        "blowing_ratio": 0.059211131426590284,
+        "cooling_effectiveness": 0.446841839740845,
+        "reynolds_number": 140739.30243445805,
+        "flow_regime": "Laminar",
+        "darcy_permeability_m2": 5.293209876543207e-17,
+        "boundary_layer_stable": true,
+        "notes": "Full CFD (OpenFOAM/Fluent) required for production validation"
+    },
+    "overall_assessment": {
+        "thermal_protection": "\u2705 PASS",
+        "structural_integrity": "\u2705 PASS",
+        "cfd_stability": "\u2705 PASS",
+        "manufacturing_quality": "\u2705 PASS",
+        "overall_verdict": "\u2705 VIABLE FOR TESTING",
+        "trl_estimate": "TRL 3-4 (Experimental Proof of Concept)",
+        "next_steps": "Arc-jet validation required"
+    }
+}
